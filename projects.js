@@ -1,4 +1,4 @@
-// All project content lives here. The home page carousel and project.html
+// All project content lives here. The home page and project.html
 // both read from this list, so edit a project once and it updates everywhere.
 //
 // Fields:
@@ -13,8 +13,8 @@
 //   dashboards  Tableau Public views embedded on the page:
 //             [{ title, url, w, h (desktop size), ph (phone height) }]
 //   hook      one headline result shown on the home page card
-//   hidden    true keeps the project page but leaves it out of the Projects
-//             carousel (used for work linked from Talks & Wins)
+//   hidden    true keeps the project page but leaves it off the home page.
+//             Delete the line to show the project again.
 
 window.CATEGORIES = [
   { id: "data-engineering", label: "Data Engineering" },
@@ -23,8 +23,8 @@ window.CATEGORIES = [
   { id: "ai-llms", label: "AI & LLMs" },
 ];
 
-// Shown first in the Projects carousel, in this order
-window.FEATURED = ["ai-documentary-pipeline", "sec-filings-extraction", "job-market-data-pipeline"];
+// Order of the projects on the home page. Any other visible project follows these.
+window.FEATURED = ["ai-documentary-pipeline", "sec-filings-extraction", "aki-risk-prediction", "foodshed-boston"];
 
 window.PROJECTS = [
   {
@@ -80,6 +80,7 @@ window.PROJECTS = [
   },
   {
     slug: "us-metro-economic-pulse",
+    hidden: true,
     hook: "All 50 largest metros ranked monthly, fully automated",
     category: "analytics",
     title: "US Metro Economic Pulse",
@@ -113,6 +114,7 @@ window.PROJECTS = [
   },
   {
     slug: "hrrp-penalties",
+    hidden: true,
     hook: "~$316M in penalties traced across 2,302 hospitals",
     category: "analytics",
     title: "Hospital Readmission Penalties in Dollars",
@@ -150,6 +152,7 @@ window.PROJECTS = [
   },
   {
     slug: "bikeshare-stockouts-siting",
+    hidden: true,
     hook: "+160 rides a week per new station; 35 sites ranked",
     category: "analytics",
     title: "Bike-Share Stockouts and Station Siting",
@@ -207,6 +210,7 @@ window.PROJECTS = [
   },
   {
     slug: "experimentation-at-scale",
+    hidden: true,
     hook: "Only 7.3% of 5,917 A/B test winners hold up",
     category: "machine-learning",
     title: "Experimentation at Scale",
@@ -237,6 +241,7 @@ window.PROJECTS = [
   },
   {
     slug: "hrrp-penalty-effect",
+    hidden: true,
     hook: "Null effect with a tight CI: +0.03% (−0.26% to +0.36%)",
     category: "machine-learning",
     title: "Does Medicare's Readmission Penalty Work?",
@@ -307,6 +312,7 @@ window.PROJECTS = [
   },
   {
     slug: "job-market-data-pipeline",
+    hidden: true,
     hook: "553 postings a day, end to end in 31.5 seconds",
     category: "data-engineering",
     title: "Job Market Data Pipeline",
@@ -363,6 +369,7 @@ window.PROJECTS = [
   },
   {
     slug: "health-events-etl",
+    hidden: true,
     hook: "1M events landed, every row validated, safe reruns",
     category: "data-engineering",
     title: "Health Events ETL Pipeline",
@@ -386,8 +393,8 @@ window.PROJECTS = [
   },
   {
     slug: "foodshed-boston",
+    hook: "Won the Original Research Award at CivicHacks",
     category: "analytics",
-    hidden: true,
     title: "Mapping for Good: FoodShed Boston",
     short: "Award-winning neighborhood-level food access map joining Boston Open Data, ACS and social vulnerability data.",
     cover: "assets/videos/food-equity-demo.jpg",
@@ -408,6 +415,7 @@ window.PROJECTS = [
   },
   {
     slug: "nyc-subway-forecasting",
+    hidden: true,
     hook: "~40% lower MAE than the naive baseline",
     category: "machine-learning",
     title: "NYC Subway Demand Forecasting",

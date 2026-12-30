@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khushi Teli · Data &amp; ML Engineer</title>
-  <meta name="description" content="Khushi Teli, data and ML engineer and M.S. Data Science student at Boston University. Data pipelines, LLM systems and production machine learning." />
-  <meta property="og:title" content="Khushi Teli · Data &amp; ML Engineer" />
-  <meta property="og:description" content="Pipelines, LLM systems and machine learning for healthcare and civic data." />
+  <title>Khushi Teli · AI Engineer</title>
+  <meta name="description" content="Khushi Teli, AI engineer and M.S. Data Science student at Boston University. LLM systems, evaluation and production machine learning." />
+  <meta property="og:title" content="Khushi Teli · AI Engineer" />
+  <meta property="og:description" content="LLM systems that save people hours of work, measured for how well they work." />
   <meta property="og:image" content="https://khus-hi.github.io/assets/photos/devconf.jpg" />
   <meta property="og:url" content="https://khus-hi.github.io/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%2311100e'/><text x='50' y='66' font-size='50' text-anchor='middle' fill='%23e8c28b' font-family='Arial,sans-serif' font-weight='700'>K</text></svg>" />
@@ -49,12 +49,13 @@
     <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-      <div class="wrap hero-copy">
+      <div class="wrap hero-grid">
+       <div class="hero-copy">
         <p class="pill"><span class="dot"></span>Open to full-time roles · Jan 2027 · Boston, MA</p>
         <p class="hero-hi">Hi, I'm Khushi.</p>
-        <h1>Data &amp; <em>ML Engineer</em></h1>
+        <h1>AI <em>Engineer</em></h1>
         <p class="lede">
-          I build data pipelines and production ML systems, from raw data to deployed models.
+          I build LLM systems that save people hours of work, and I measure how well they work.
         </p>
         <div class="cta">
           <a class="btn primary" href="#work">See my work <span aria-hidden="true">↓</span></a>
@@ -65,47 +66,42 @@
           <li><span>Summer '26</span>Software Engineer @ Red Hat</li>
           <li><span>Speaker</span>DevConf.US Boston</li>
         </ul>
+       </div>
+        <figure class="hero-photo">
+          <a href="project.html?p=ai-documentary-pipeline"><img src="assets/photos/devconf.jpg" width="480" height="853" alt="Khushi at DevConf.US Boston" /></a>
+          <figcaption>At DevConf.US Boston, where I presented my Red Hat AI pipeline</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ================= LOGO MARQUEE ================= -->
-    <section class="marquee" aria-label="Organizations I've worked with">
-      <div class="marquee-track">
-        <!-- The list is duplicated by script.js so the loop is seamless -->
-        <ul class="marquee-list">
-          <li><img data-src="assets/logos/redhat.png" data-remote="assets/logos/redhat.svg" alt="" /><span>Red Hat</span></li>
-          <li><img data-src="assets/logos/bu.png" data-remote="assets/logos/bu.svg" alt="" /><span>Boston University</span></li>
-          <li><img data-src="assets/logos/massmutual.png" data-remote="assets/logos/massmutual.svg" alt="" /><span>MassMutual</span></li>
-          <li><img data-src="assets/logos/gbh.png" data-remote="assets/logos/gbh.svg" alt="" /><span>GBH</span></li>
-          <li><img data-src="assets/logos/muckrock.png" data-remote="assets/logos/muckrock.svg" alt="" /><span>MuckRock</span></li>
-          <li><img data-src="assets/logos/arcon.png" data-remote="assets/logos/arcon.svg" alt="" /><span>ARCON</span></li>
-          <li><img data-src="assets/logos/ameya.png" data-remote="assets/logos/ameya.svg" alt="" /><span>Ameya Infovision</span></li>
-          <li><img data-src="assets/logos/dinsights.png" data-remote="assets/logos/dinsights.svg" alt="" /><span>D-Insights</span></li>
-          <li><img data-src="assets/logos/devconf.png" data-remote="assets/logos/devconf.svg" alt="" /><span>DevConf</span></li>
-        </ul>
-      </div>
+    <!-- ================= LOGOS ================= -->
+    <section class="logos" aria-label="Organizations I've worked with">
+      <ul class="wrap logo-list">
+        <li><img data-src="assets/logos/redhat.png" data-remote="assets/logos/redhat.svg" alt="" /><span>Red Hat</span></li>
+        <li><img data-src="assets/logos/bu.png" data-remote="assets/logos/bu.svg" alt="" /><span>Boston University</span></li>
+        <li><img data-src="assets/logos/massmutual.png" data-remote="assets/logos/massmutual.svg" alt="" /><span>MassMutual</span></li>
+        <li><img data-src="assets/logos/gbh.png" data-remote="assets/logos/gbh.svg" alt="" /><span>GBH</span></li>
+      </ul>
     </section>
-
 
     <!-- ================= WORK / PROJECTS ================= -->
     <!-- Cards are built by script.js from projects.js. Edit projects there. -->
     <section id="work" class="section wrap">
-      <header class="sec-head proj-head reveal">
-        <div>
-          <h2><em>Projects</em></h2>
-          <p class="sub">Real data, real users, measured results. Click any project for the full story.</p>
-        </div>
-        <div class="xp-nav">
-          <button class="xp-btn" data-target="proj-track" data-dir="-1" aria-label="Previous projects">←</button>
-          <button class="xp-btn" data-target="proj-track" data-dir="1" aria-label="Next projects">→</button>
-        </div>
+      <header class="sec-head reveal">
+        <h2><em>Projects</em></h2>
+        <p class="sub">Real data, real users, measured results. Click any project for the full story.</p>
       </header>
 
-      <div class="tabs reveal" role="tablist" aria-label="Project categories" id="proj-tabs"></div>
-
-      <div class="carousel proj-track reveal" id="proj-track" tabindex="0" aria-label="Projects carousel"></div>
-      <div class="dots" data-for="proj-track" aria-hidden="true"></div>
-      <noscript><p class="sub">Turn on JavaScript to browse projects, or see them on <a href="https://github.com/khus-hi">GitHub</a>.</p></noscript>
+      <div class="proj-grid reveal" id="proj-grid"></div>
+      <!-- Shown only when JavaScript is off. Keep in step with the visible projects in projects.js. -->
+      <noscript>
+        <ul class="proj-plain">
+          <li><b>AI Documentary Pipeline.</b> An 11-stage Kubeflow pipeline on OpenShift AI that turns raw interviews into narrated mini-documentaries. 85% less production time. <a href="assets/docs/devconf-presentation.pdf">Slides →</a></li>
+          <li><b>SEC 10-K Extraction with a Local LLM.</b> Reads 150 SEC annual reports with an open-source LLM and validates every answer. Revenue F1 0.92 against a hand-checked gold set. <a href="https://github.com/khus-hi/sec-fillings-pipeline">Code →</a></li>
+          <li><b>Drug-Associated Kidney Injury Risk in the ICU.</b> Predicts acute kidney injury within 48 hours of nephrotoxic drugs from 65K+ ICU stays. Recall 0.37 → 0.77. <a href="https://github.com/khus-hi/Drug-Associated-Acute-Kidney-Injury-in-the-ICU">Code →</a></li>
+          <li><b>Mapping for Good: FoodShed Boston.</b> Neighborhood-level food access map. Won the Original Research Award at CivicHacks. <a href="https://github.com/khus-hi/Mapping-for-Good-The-Boston-Food-Ecosystem">Code →</a></li>
+        </ul>
+      </noscript>
     </section>
 
     <!-- ================= EXPERIENCE ================= -->
@@ -206,7 +202,7 @@
       <div class="stage-grid">
         <article class="spot reveal">
           <figure class="cover">
-            <img data-src="assets/photos/devconf.jpg" alt="Khushi at DevConf.US" class="zoomable" style="object-position: 50% 45%" />
+            <img data-src="assets/photos/devconf-badge.jpg" alt="Khushi's DevConf.US speaker badge" class="zoomable" style="object-position: 50% 78%" />
             <div class="ph art a2 show"></div>
           </figure>
           <div class="spot-body">
@@ -284,7 +280,7 @@
           <p><a class="cert" href="https://www.coursera.org/account/accomplishments/specialization/certificate/GS3F5R4RH4RQ" target="_blank" rel="noopener">Google Data Analytics <span aria-hidden="true">↗</span></a></p>
           <p><a class="cert" href="https://www.credly.com/badges/6d74fa45-81b3-4fc0-87ca-7c9688052609/linked_in_profile" target="_blank" rel="noopener">Google Advanced Data Analytics <span aria-hidden="true">↗</span></a></p>
         </div>
-        <div class="tools"><h3>Technical skills</h3><div class="skills"><div><h4>Languages</h4><ul><li>Python</li><li>SQL</li><li>R</li></ul></div><div><h4>Data engineering</h4><ul><li>Airflow</li><li>dbt</li><li>PySpark</li><li>DuckDB</li><li>PostgreSQL</li><li>BigQuery</li><li>AWS S3</li><li>GitHub Actions (CI)</li></ul></div><div><h4>ML &amp; statistics</h4><ul><li>scikit-learn</li><li>LightGBM</li><li>CatBoost</li><li>SHAP</li><li>PyTorch</li><li>TensorFlow</li><li>statsmodels</li><li>A/B testing</li><li>Causal inference</li><li>Forecasting</li></ul></div><div><h4>LLMs &amp; MLOps</h4><ul><li>Kubeflow</li><li>OpenShift AI</li><li>vLLM</li><li>Ollama</li><li>RAG</li><li>Pydantic</li><li>Docker</li><li>Kubernetes</li></ul></div><div><h4>Cloud &amp; BI</h4><ul><li>AWS</li><li>GCP</li><li>Azure</li><li>Streamlit</li><li>Tableau</li><li>Power BI</li></ul></div></div></div>
+        <div class="tools"><h3>Technical skills</h3><div class="skills"><div><h4>AI &amp; LLMs</h4><ul><li>LLM evaluation</li><li>RAG</li><li>vLLM</li><li>Ollama</li></ul></div><div><h4>MLOps</h4><ul><li>Kubeflow</li><li>OpenShift AI</li><li>Airflow</li><li>GitHub Actions</li></ul></div><div><h4>ML &amp; data</h4><ul><li>Python</li><li>SQL</li><li>scikit-learn</li><li>CatBoost</li></ul></div></div></div>
       </div>
     </section>
 
@@ -295,7 +291,7 @@
           <div class="contact-copy">
             <p class="pill"><span class="dot"></span>Open to full-time roles · Jan 2027</p>
             <h2>Let's <em>talk</em></h2>
-            <p class="lede">I'm looking for full-time data engineering and ML engineering roles starting January 2027. If you're hiring, building something with data, or just want to swap notes, my inbox is open.</p>
+            <p class="lede">I'm looking for full-time AI roles starting January 2027: AI engineering, LLM evaluation, forward deployed engineering and applied data science. If you're hiring, building something with AI, or just want to swap notes, my inbox is open.</p>
           </div>
           <div class="contact-links">
             <button class="c-row copy" data-email="teli.khushi@gmail.com"><span class="c-k">Email</span><span class="c-v copy-label">teli.khushi@gmail.com</span><span class="c-go">Copy</span></button>
