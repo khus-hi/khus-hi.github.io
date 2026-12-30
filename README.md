@@ -48,6 +48,7 @@ Keep photos under ~500 KB (about 1600px wide).
 **Preview locally:** double-click `index.html`, or run `python3 -m http.server` in this folder and open http://localhost:8000.
 
 **Common edits**
+- **After changing any `.css` or `.js` file:** change the number after `?v=` in `index.html` and `project.html` (for example, to today's date). Browsers keep old copies for a while, and a new number makes them fetch the new file.
 - Text: search `index.html` for the sentence and change it.
 - Accent color: change `--accent` at the top of `styles.css` (dark theme) and under `[data-theme="light"]`.
 - New resume: replace `assets/Khushi_Teli_Resume.pdf` and keep the same file name.
