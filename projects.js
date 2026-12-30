@@ -5,6 +5,8 @@
 //   slug      used in the link: project.html?p=<slug>
 //   category  must match one of CATEGORIES below
 //   cover     image in assets/ (optional; a soft gradient shows if missing)
+//   coverBg   optional: show the whole cover uncropped on the home page card,
+//             with this color filling the sides
 //   github    link to the repo. Replace "https://github.com/khus-hi" with the
 //             exact repo URL, e.g. "https://github.com/khus-hi/health-etl"
 //   live      optional extra button (dashboard, demo, etc.)
@@ -56,6 +58,7 @@ window.PROJECTS = [
     title: "SEC 10-K Extraction with a Local LLM",
     short: "A pipeline that reads 150 SEC annual reports with an open-source LLM, validates every answer, and measures accuracy against a hand-checked gold set.",
     cover: "assets/projects/sec-filings.jpg",
+    coverBg: "#e0e8f3",
     art: "a3",
     meta: "Personal project · LLM extraction",
     date: "2026",

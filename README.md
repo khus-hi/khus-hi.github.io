@@ -19,7 +19,7 @@ portfolio-site/
 
 ## Projects
 
-Every project lives in `projects.js`. Each one has a `category` (Data Engineering, Machine Learning, Analytics & Dashboards, AI & LLMs) shown as a label on its card, and a `github` link used by the "View on GitHub" button on its page.
+Every project lives in `projects.js`. Each one has a `category` (Data Engineering, Machine Learning, Analytics & Dashboards, AI & LLMs) shown as a label on its page, and a `github` link used by the "View on GitHub" button on its page.
 
 Projects with an empty `github` (`""`) hide the "View on GitHub" button; add a repo URL there to show it again.
 

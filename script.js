@@ -60,14 +60,12 @@ function loadImages(scope = document) {
 const projGrid = document.getElementById("proj-grid");
 
 function projectCard(p) {
-  const cat = CATEGORIES.find((c) => c.id === p.category);
   const a = document.createElement("a");
   a.className = "pcard";
   a.href = `project.html?p=${p.slug}`;
   a.innerHTML = `
-    <figure class="cover">
-      <span class="chip">${cat ? cat.label : ""}</span>
-      ${p.cover ? `<img data-src="${p.cover}" alt="" />` : ""}
+    <figure class="cover"${p.coverBg ? ` style="background:${p.coverBg}"` : ""}>
+      ${p.cover ? `<img${p.coverBg ? ` class="fit"` : ""} data-src="${p.cover}" alt="" />` : ""}
       ${p.coverVideo ? `<video class="cover-vid" src="${p.coverVideo}" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>` : ""}
       <div class="ph art ${p.art || "a1"} show"></div>
     </figure>
