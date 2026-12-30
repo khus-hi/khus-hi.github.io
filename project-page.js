@@ -15,8 +15,8 @@ if (i === -1) {
   main.innerHTML = `
     <section class="detail-empty">
       <h1>Project not found.</h1>
-      <p class="sub">It may have moved. Have a look at all of them instead.</p>
-      <div class="cta"><a class="btn primary" href="index.html#work">See all projects</a></div>
+      <p class="sub">It may have moved. Have a look at my other projects instead.</p>
+      <div class="cta"><a class="btn primary" href="index.html#work">See my projects</a></div>
     </section>`;
 } else {
   const p = PROJECTS[i];
@@ -32,7 +32,7 @@ if (i === -1) {
   main.innerHTML = `
     <section class="d-hero">
       <div class="d-copy">
-        <a class="chip-link" href="index.html?cat=${p.category}#work">${cat ? cat.label : "Project"}</a>
+        <a class="chip-link" href="index.html#work">${cat ? cat.label : "Project"}</a>
         <h1>${p.title}</h1>
         <p class="sub">${p.short}</p>
         <p class="d-meta">${p.meta} · ${p.date}</p>

@@ -8,7 +8,7 @@ portfolio-site/
 ├── project.html       ← one page that shows any project (project.html?p=<slug>)
 ├── projects.js        ← ALL project content: text, category, cover, GitHub link
 ├── styles.css         ← colors, fonts, layout
-├── script.js          ← home page behavior (tabs, carousels, animations)
+├── script.js          ← home page behavior (project cards, experience carousel, animations)
 ├── project-page.js    ← builds project.html from projects.js
 └── assets/
     ├── Khushi_Teli_Resume.pdf
@@ -19,24 +19,27 @@ portfolio-site/
 
 ## Projects
 
-Every project lives in `projects.js`. Each one has a `category` (Data Engineering, Machine Learning, Analytics & Dashboards, AI & LLMs), which decides which tab it shows under, and a `github` link used by the "View on GitHub" button on its page.
+Every project lives in `projects.js`. Each one has a `category` (Data Engineering, Machine Learning, Analytics & Dashboards, AI & LLMs) shown as a label on its card, and a `github` link used by the "View on GitHub" button on its page.
 
 Projects with an empty `github` (`""`) hide the "View on GitHub" button; add a repo URL there to show it again.
 
-To add a project, copy one `{ ... },` block in `projects.js`, give it a new `slug`, and fill in the fields. It appears in the carousel and gets its own page automatically. To add a category, add it to `CATEGORIES` at the top.
+To add a project, copy one `{ ... },` block in `projects.js`, give it a new `slug`, and fill in the fields. It appears on the home page and gets its own page automatically.
+
+The home page shows only projects without `hidden: true`, in the order set by `FEATURED`. Hidden projects keep their page, so links to them still work. Delete the `hidden: true` line to bring one back. If you change which projects show, also update the short `<noscript>` list in `index.html`.
+
+To add a category, add it to `CATEGORIES` at the top.
 
 ## Photos
 
 | File | Where it shows |
 |---|---|
-| `photos/devconf.jpg` | DevConf card, link preview image |
+| `photos/devconf.jpg` | Top of the home page, link preview image |
+| `photos/devconf-badge.jpg` | DevConf card |
 | `photos/demo-day.jpg` | Demo Day card |
 | `photos/medai-hackathon.jpg` | MedAI card |
 | `photos/civichacks.jpg` | CivicHacks card |
 | `photos/dd4g-presenting.jpg` | Data Days for Good card |
-| `photos/dd4g-sign.jpg`, `devconf-badge.jpg`, `redhat-interns.jpg`, `hackathon-bts.jpg`, `dd4g-audience.jpg`, `dd4g-team.jpg` | Not used right now (kept in case you want them later) |
-
-The home page hero is text only, so no headshot is needed.
+| `photos/dd4g-sign.jpg`, `redhat-interns.jpg`, `hackathon-bts.jpg`, `dd4g-audience.jpg`, `dd4g-team.jpg` | Not used right now (kept in case you want them later) |
 
 **Project covers** in `assets/projects/` (`slot-machine.jpg`, `health-etl.jpg`, `aki.jpg`, `medai.jpg`, `moodsense.jpg`, `gateway.jpg`, `foodshed.jpg`, `subway.jpg`, `ecommerce.jpg`, `documentary.jpg`) are project images; replace any with your own image using the same file name. To use a different image, drop a file in that folder and change the project's `cover` in `projects.js`. **Company logos** are in `assets/logos/`. Red Hat (`redhat.svg`), Boston University (`bu.png`) and MassMutual (`massmutual.png`) use their real logos; the others are simple brand-colored tiles ( `gbh.svg`, `muckrock.svg`, `arcon.svg`, `ameya.svg`, `dinsights.svg`, `devconf.svg`). To use an official logo, save it as a square PNG with the same name, e.g. `assets/logos/bu.png`. The PNG is picked up automatically, in both the logo strip and the experience cards.
 

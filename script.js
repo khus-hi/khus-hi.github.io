@@ -35,14 +35,6 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// ---------- Marquee: duplicate the list so it loops seamlessly ----------
-const track = document.querySelector(".marquee-track");
-if (track) {
-  const clone = track.firstElementChild.cloneNode(true);
-  clone.setAttribute("aria-hidden", "true");
-  track.appendChild(clone);
-}
-
 // ---------- Images ----------
 // Each image tries data-src first, then data-remote (another local file) if set.
 // If neither loads, the soft gradient placeholder behind it stays visible.
@@ -64,9 +56,8 @@ function loadImages(scope = document) {
   });
 }
 
-// ---------- Projects: category tabs + cards (data in projects.js) ----------
-const projTrack = document.getElementById("proj-track");
-const projTabs = document.getElementById("proj-tabs");
+// ---------- Projects: cards (data in projects.js) ----------
+const projGrid = document.getElementById("proj-grid");
 
 function projectCard(p) {
   const cat = CATEGORIES.find((c) => c.id === p.category);
@@ -90,42 +81,16 @@ function projectCard(p) {
   return a;
 }
 
-const SHOWN = (window.PROJECTS || []).filter((p) => !p.hidden);
-
-function showCategory(id) {
-  projTabs.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.cat === id)));
-  // "All" opens on the strongest projects (window.FEATURED in projects.js)
-  const feat = window.FEATURED || [];
-  const all = [...feat.map((slug) => SHOWN.find((p) => p.slug === slug)).filter(Boolean), ...SHOWN.filter((p) => !feat.includes(p.slug))];
-  const list = id === "all" ? all : SHOWN.filter((p) => p.category === id);
-  projTrack.replaceChildren(...list.map(projectCard));
-  projTrack.scrollLeft = 0;
-  loadImages(projTrack);
-  projTrack.dispatchEvent(new Event("carousel:refresh"));
-}
-
-if (projTrack && window.PROJECTS) {
-  // Projects marked hidden still have a page but stay out of the carousel
-  const tabs = [{ id: "all", label: "All" }, ...CATEGORIES];
-  tabs.forEach((c) => {
-    const count = c.id === "all" ? SHOWN.length : SHOWN.filter((p) => p.category === c.id).length;
-    if (!count) return;
-    const t = document.createElement("button");
-    t.className = "tab";
-    t.role = "tab";
-    t.dataset.cat = c.id;
-    t.innerHTML = `${c.label}<span class="n">${count}</span>`;
-    t.addEventListener("click", () => showCategory(c.id));
-    projTabs.appendChild(t);
-  });
-  // Open on a category from the URL, e.g. index.html?cat=analytics#work
-  const startCat = new URLSearchParams(location.search).get("cat");
-  showCategory(tabs.some((t) => t.id === startCat) ? startCat : "all");
+if (projGrid && window.PROJECTS) {
+  // Projects marked hidden still have a page but stay off the home page
+  const shown = PROJECTS.filter((p) => !p.hidden);
+  const rank = (p) => { const i = FEATURED.indexOf(p.slug); return i < 0 ? FEATURED.length : i; };
+  projGrid.append(...shown.sort((a, b) => rank(a) - rank(b)).map(projectCard));
 }
 
 loadImages();
 
-// ---------- Carousels (experience + projects) ----------
+// ---------- Carousel (experience) ----------
 // Buttons point at their carousel with data-target; dots with data-for.
 document.querySelectorAll(".carousel").forEach((track) => {
   const prevBtn = document.querySelector(`.xp-btn[data-target="${track.id}"][data-dir="-1"]`);
@@ -161,7 +126,6 @@ document.querySelectorAll(".carousel").forEach((track) => {
   const refresh = () => { buildDots(); update(); };
 
   track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
-  track.addEventListener("carousel:refresh", () => requestAnimationFrame(refresh));
   addEventListener("resize", refresh);
   refresh();
 
@@ -193,7 +157,7 @@ document.querySelectorAll(".carousel").forEach((track) => {
     track.classList.remove("dragging");
     track.scrollTo({ left: Math.round(track.scrollLeft / step()) * step() });
   });
-  // A drag shouldn't count as a click on a project card
+  // A drag shouldn't count as a click
   track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
 });
 
