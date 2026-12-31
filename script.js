@@ -67,7 +67,7 @@ function projectCard(p) {
   a.innerHTML = `
     <figure class="cover">
       <span class="chip">${cat ? cat.label : ""}</span>
-      ${p.cover ? `<img data-src="${p.cover}" alt="" />` : ""}
+      ${p.cover ? `<img data-src="${p.cover}" alt="${p.coverAlt || ""}" />` : ""}
       ${p.coverVideo ? `<video class="cover-vid" src="${p.coverVideo}" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>` : ""}
       <div class="ph art ${p.art || "a1"} show"></div>
     </figure>

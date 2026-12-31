@@ -12,6 +12,8 @@
 //             "Open the app" button
 //   dashboards  Tableau Public views embedded on the page:
 //             [{ title, url, w, h (desktop size), ph (phone height) }]
+//   buttons   custom buttons, in order: [{ label, url }] (used instead of github/live)
+//   coverAlt  text that describes the cover image for screen readers
 //   hook      one headline result shown on the home page card
 //   hidden    true keeps the project page but leaves it off the home page.
 //             Delete the line to show the project again.
@@ -24,7 +26,7 @@ window.CATEGORIES = [
 ];
 
 // Order of the projects on the home page. Any other visible project follows these.
-window.FEATURED = ["ai-documentary-pipeline", "sec-filings-extraction", "aki-risk-prediction", "foodshed-boston"];
+window.FEATURED = ["ai-documentary-pipeline", "chatbot-report-card", "sec-filings-extraction", "aki-risk-prediction", "foodshed-boston"];
 
 window.PROJECTS = [
   {
@@ -48,6 +50,31 @@ window.PROJECTS = [
     stack: ["Kubeflow", "OpenShift AI", "Speech recognition", "LLMs", "TTS", "Python"],
     github: "",
     slides: "assets/docs/devconf-presentation.pdf",
+  },
+  {
+    slug: "chatbot-report-card",
+    hook: "59 to 103 of 108 tests passed after fixes",
+    category: "ai-llms",
+    title: "Chatbot Report Card",
+    short: "A tool that tests AI chatbots before customers use them.",
+    cover: "assets/projects/chatbot-report-card.png",
+    coverAlt: "Demo comparing two chatbot versions: version 1 leaks a customer's address and fails, version 3 refuses and passes.",
+    art: "a3",
+    meta: "AI chatbot testing",
+    context:
+      "It runs 108 tests for wrong answers, made-up facts, data leaks, trick questions, human handoff and consistency, then shows what failed and why. On a practice support bot with planted weaknesses, it guided fixes that raised passed tests from 59 to 103 and cut critical failures from 32 to 0.",
+    results: [
+      "59 to 103 of 108 tests passed after fixes",
+      "32 to 0 critical failures",
+      "Hidden tests passed: 14 to 22 of 24",
+      "AI judge agreed with my own labels on 17 of the 20 answers that code can't score",
+    ],
+    stack: ["Python", "FastAPI", "SQLite", "Ollama", "Streamlit", "pytest", "GitHub Actions"],
+    buttons: [
+      { label: "View report card", url: "https://khus-hi.github.io/chatbot-report-card/" },
+      { label: "Try the demo", url: "https://chatbot-report-card-5nuts4gambzn87akcvnydh.streamlit.app" },
+      { label: "Code", url: "https://github.com/khus-hi/chatbot-report-card" },
+    ],
   },
   {
     slug: "sec-filings-extraction",
