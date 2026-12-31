@@ -118,6 +118,8 @@ figure { margin: 0; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 58ch; margin-top: 28px; }
 .hero .lede { font-size: 1.18rem; max-width: 68ch; line-height: 1.7; }
+.hero .about { margin: 14px 0 0; max-width: 62ch; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+.hero .lede { color: var(--ink); }
 .lede b { color: var(--ink); font-weight: 700; }
 .hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 56px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); }
 .hero-facts li { display: flex; flex-direction: column; font-weight: 600; }
