@@ -399,7 +399,7 @@ window.PROJECTS = [
     short: "Award-winning neighborhood-level food access map joining Boston Open Data, ACS and social vulnerability data.",
     cover: "assets/videos/food-equity-demo.jpg",
     art: "a4",
-    meta: "Hackathon · CivicHacks",
+    meta: "CivicHacks · Original Research Award",
     date: "Apr 2026",
     context:
       "Food access in Boston varies block by block. Our CivicHacks team mapped the city's food ecosystem to show which neighborhoods are underserved and why.",
