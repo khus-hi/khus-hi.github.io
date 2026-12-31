@@ -215,6 +215,7 @@ window.PROJECTS = [
     slug: "gateway-cities-dashboard",
     hook: "Census lookups went from hours to seconds",
     category: "analytics",
+    hidden: true,
     title: "Massachusetts Gateway Cities Dashboard",
     short: "Interactive dashboard and Gemini RAG assistant on immigrant population trends across 26 Gateway Cities, built for GBH News.",
     cover: "assets/projects/gateway.jpg",
