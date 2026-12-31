@@ -60,24 +60,22 @@ function loadImages(scope = document) {
 const projGrid = document.getElementById("proj-grid");
 
 function projectCard(p) {
-  const cat = CATEGORIES.find((c) => c.id === p.category);
+  const card = p.card || {};
+  const image = card.image || p.cover;
   const a = document.createElement("a");
   a.className = "pcard";
   a.href = `project.html?p=${p.slug}`;
+  // One element per row, so every row lines up across the cards (see .pcard in styles.css)
   a.innerHTML = `
     <figure class="cover">
-      <span class="chip">${cat ? cat.label : ""}</span>
-      ${p.cover ? `<img data-src="${p.cover}" alt="${p.coverAlt || ""}" />` : ""}
-      ${p.coverVideo ? `<video class="cover-vid" src="${p.coverVideo}" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>` : ""}
+      ${image ? `<img data-src="${image}" alt="${p.coverAlt || ""}" />` : ""}
       <div class="ph art ${p.art || "a1"} show"></div>
     </figure>
-    <div class="p-body">
-      <p class="p-meta">${p.meta}</p>
-      <h3>${p.title}</h3>
-      ${p.hook ? `<p class="p-hook">${p.hook}</p>` : ""}
-      <p>${p.short}</p>
-      <span class="arrow">View project →</span>
-    </div>`;
+    <p class="p-meta">${card.meta || p.meta}</p>
+    <h3>${p.title}</h3>
+    <p class="p-hook">${p.hook || ""}</p>
+    <p class="p-text">${card.text || p.short}</p>
+    <span class="arrow">View project →</span>`;
   return a;
 }
 

@@ -13,6 +13,8 @@
 //   dashboards  Tableau Public views embedded on the page:
 //             [{ title, url, w, h (desktop size), ph (phone height) }]
 //   buttons   custom buttons, in order: [{ label, url }] (used instead of github/live)
+//   card      home page card only: { image (16:9, no borders), meta, text }.
+//             Anything left out falls back to cover, meta and short
 //   coverAlt  text that describes the cover image for screen readers
 //   hook      one headline result shown on the home page card
 //   hidden    true keeps the project page but leaves it off the home page.
@@ -26,7 +28,7 @@ window.CATEGORIES = [
 ];
 
 // Order of the projects on the home page. Any other visible project follows these.
-window.FEATURED = ["ai-documentary-pipeline", "chatbot-report-card", "sec-filings-extraction", "aki-risk-prediction", "foodshed-boston"];
+window.FEATURED = ["ai-documentary-pipeline", "chatbot-report-card", "sec-filings-extraction", "gateway-cities-dashboard", "aki-risk-prediction", "foodshed-boston"];
 
 window.PROJECTS = [
   {
@@ -36,6 +38,7 @@ window.PROJECTS = [
     title: "AI Documentary Pipeline",
     short: "An 11-stage Kubeflow pipeline on OpenShift AI that turns raw interviews into narrated mini-documentaries.",
     cover: "assets/projects/documentary.jpg",
+    card: { image: "assets/projects/cards/documentary.jpg" },
     art: "a3",
     meta: "Red Hat · presented at DevConf.US",
     date: "Summer 2026",
@@ -58,6 +61,7 @@ window.PROJECTS = [
     title: "Chatbot Report Card",
     short: "A tool that tests AI chatbots before customers use them.",
     cover: "assets/projects/chatbot-report-card.png",
+    card: { image: "assets/projects/cards/chatbot-report-card.jpg" },
     coverAlt: "Demo comparing two chatbot versions: version 1 leaks a customer's address and fails, version 3 refuses and passes.",
     art: "a3",
     meta: "AI chatbot testing",
@@ -83,6 +87,7 @@ window.PROJECTS = [
     title: "SEC 10-K Extraction with a Local LLM",
     short: "A pipeline that reads 150 SEC annual reports with an open-source LLM, validates every answer, and measures accuracy against a hand-checked gold set.",
     cover: "assets/projects/sec-filings.jpg",
+    card: { image: "assets/projects/cards/sec-filings.jpg", text: "Reads 150 SEC annual reports with an open-source LLM and validates every answer." },
     art: "a3",
     meta: "Personal project · LLM extraction",
     date: "2026",
@@ -208,11 +213,12 @@ window.PROJECTS = [
   },
   {
     slug: "gateway-cities-dashboard",
+    hook: "Census lookups went from hours to seconds",
     category: "analytics",
-    hidden: true,
     title: "Massachusetts Gateway Cities Dashboard",
     short: "Interactive dashboard and Gemini RAG assistant on immigrant population trends across 26 Gateway Cities, built for GBH News.",
     cover: "assets/projects/gateway.jpg",
+    card: { image: "assets/projects/cards/gateway.jpg", meta: "Client project · GBH News" },
     art: "a2",
     meta: "Client project · GBH News · MassMutual Data Days for Good × BU Spark!",
     date: "Mar 2026",
@@ -302,6 +308,7 @@ window.PROJECTS = [
     title: "Drug-Associated Kidney Injury Risk in the ICU",
     short: "Predicting acute kidney injury within 48 hours of nephrotoxic drugs from a 65K+ ICU-stay cohort.",
     cover: "assets/projects/aki.jpg",
+    card: { image: "assets/projects/cards/aki.jpg" },
     art: "a1",
     meta: "Healthcare ML · MIMIC-IV",
     date: "2025",
@@ -425,6 +432,7 @@ window.PROJECTS = [
     title: "Mapping for Good: FoodShed Boston",
     short: "Award-winning neighborhood-level food access map joining Boston Open Data, ACS and social vulnerability data.",
     cover: "assets/videos/food-equity-demo.jpg",
+    card: { image: "assets/projects/cards/foodshed.jpg" },
     art: "a4",
     meta: "CivicHacks · Original Research Award",
     date: "Apr 2026",
