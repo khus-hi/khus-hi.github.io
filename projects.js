@@ -330,7 +330,7 @@ window.PROJECTS = [
     category: "machine-learning",
     hidden: true,
     title: "Acute Tubular Injury Prediction (MedAI Hackathon)",
-    short: "Winning hackathon model that predicts kidney injury risk before biopsy from 6,500+ protein biomarkers.",
+    short: "First runner-up hackathon model that predicts kidney injury risk before biopsy from 6,500+ protein biomarkers.",
     cover: "assets/projects/medai.jpg",
     art: "a2",
     meta: "MedAI Hackathon · BU Hariri Institute",
